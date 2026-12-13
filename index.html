@@ -7,103 +7,108 @@
 <title>birdublaj</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:#090812;
+ color:white;
+ font-family:Arial,sans-serif;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #090812;
-    color: white;
-    font-family: Arial, sans-serif;
+header{
+ padding:25px 20px;
+ text-align:center;
+ border-bottom:1px solid #292039;
 }
 
-header {
-    padding: 25px 20px;
-    text-align: center;
-    border-bottom: 1px solid #292039;
+.logo{
+ font-size:38px;
+ font-weight:bold;
+ color:#ff3cba;
+ text-shadow:0 0 18px #ff3cba;
 }
 
-.logo {
-    font-size: 38px;
-    font-weight: bold;
-    color: #ff3cba;
-    text-shadow: 0 0 18px #ff3cba;
+header p{color:#aaa;font-size:13px}
+
+main{
+ width:90%;
+ max-width:650px;
+ margin:30px auto;
 }
 
-header p {
-    color: #aaa;
-    font-size: 13px;
+.panel{
+ background:#151222;
+ border:1px solid #343047;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:0 0 20px #ff3cba12;
 }
 
-main {
-    width: 90%;
-    max-width: 650px;
-    margin: 30px auto;
+h2{
+ color:#35e8e0;
+ font-size:18px;
+ margin-top:0;
 }
 
-.panel {
-    background: #151222;
-    border: 1px solid #343047;
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 0 20px #ff3cba12;
+button,select,textarea{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border-radius:9px;
+ border:1px solid #45405c;
+ background:#211c32;
+ color:white;
+ font-size:15px;
 }
 
-h2 {
-    color: #35e8e0;
-    font-size: 18px;
-    margin-top: 0;
+button{
+ background:linear-gradient(90deg,#ff35ad,#a832e8);
+ border:none;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-button, select, textarea {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border-radius: 9px;
-    border: 1px solid #45405c;
-    background: #211c32;
-    color: white;
-    font-size: 15px;
+button.secondary{
+ background:#153b42;
+ border:1px solid #35e8e0;
 }
 
-button {
-    background: linear-gradient(90deg, #ff35ad, #a832e8);
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
+button:active{opacity:.7}
+
+textarea{
+ min-height:110px;
+ resize:vertical;
 }
 
-button.secondary {
-    background: #153b42;
-    border: 1px solid #35e8e0;
+video{
+ width:100%;
+ border-radius:10px;
+ background:#050505;
+ margin-top:10px;
 }
 
-textarea {
-    min-height: 100px;
-    resize: vertical;
+#durum{
+ color:#35e8e0;
+ text-align:center;
+ font-size:14px;
+ line-height:1.5;
 }
 
-video {
-    width: 100%;
-    border-radius: 10px;
-    background: #050505;
-    margin-top: 10px;
+small{
+ display:block;
+ color:#aaa;
+ margin-top:8px;
+ line-height:1.5;
 }
 
-#durum {
-    color: #35e8e0;
-    text-align: center;
-    font-size: 14px;
-}
-
-footer {
-    text-align: center;
-    color: #777;
-    padding: 25px;
-    font-size: 12px;
+footer{
+ text-align:center;
+ color:#777;
+ padding:25px;
+ font-size:12px;
 }
 </style>
 </head>
@@ -111,114 +116,232 @@ footer {
 <body>
 
 <header>
-    <div class="logo">birdublaj</div>
-    <p>Oyun altyazılarını Türkçe seslendirme deneyimi</p>
+ <div class="logo">birdublaj</div>
+ <p>Oyun altyazılarını Türkçe seslendirme deneyimi</p>
 </header>
 
 <main>
 
-    <section class="panel">
-        <h2>📷 Kamera</h2>
-        <p>Telefonunu oyun ekranına doğrult.</p>
-        <video id="kamera" autoplay playsinline muted></video>
-        <button onclick="kamerayiAc()">Kamerayı Aç</button>
-        <button class="secondary" onclick="kamerayiKapat()">Kamerayı Kapat</button>
-    </section>
+<section class="panel">
+ <h2>📷 Kamera</h2>
+ <p>Telefonunu oyun ekranına doğrult.</p>
 
-    <section class="panel">
-        <h2>💬 Altyazı</h2>
-        <label>Karakter</label>
-        <select id="karakter">
-            <option value="erkek">Jason (Erkek sesi)</option>
-            <option value="kadin">Lucia (Kadın sesi)</option>
-        </select>
+ <video id="kamera" autoplay playsinline muted></video>
 
-        <label>Altyazı metni</label>
-        <textarea id="altyazi" placeholder="Oyun altyazısını buraya yaz..."></textarea>
+ <button id="kameraAc">Kamerayı Aç</button>
+ <button id="kameraKapat" class="secondary">Kamerayı Kapat</button>
 
-        <button onclick="seslendir()">Türkçe Seslendir</button>
-        <button class="secondary" onclick="durdur()">Seslendirmeyi Durdur</button>
-    </section>
+ <small>Kamera şu anda yalnızca görüntü gösterir. Altyazıyı otomatik okumaz.</small>
+</section>
 
-    <section class="panel">
-        <h2>🔊 Seslendirme Durumu</h2>
-        <p id="durum">Sistem hazır. Altyazı bekleniyor.</p>
-    </section>
+<section class="panel">
+ <h2>🎭 Karakter Sesleri</h2>
+
+ <label>Jason – Erkek sesi</label>
+ <select id="jasonSes">
+  <option value="">Türkçe sesler aranıyor...</option>
+ </select>
+
+ <label>Lucia – Kadın sesi</label>
+ <select id="luciaSes">
+  <option value="">Türkçe sesler aranıyor...</option>
+ </select>
+
+ <button id="sesleriYenile" class="secondary">Türkçe Sesleri Yenile</button>
+
+ <small id="sesBilgi">Cihazın sesleri kontrol ediliyor.</small>
+</section>
+
+<section class="panel">
+ <h2>💬 Altyazı</h2>
+
+ <label>Karakter</label>
+ <select id="karakter">
+  <option value="erkek">Jason (Erkek sesi)</option>
+  <option value="kadin">Lucia (Kadın sesi)</option>
+ </select>
+
+ <label>Altyazı metni</label>
+ <textarea id="altyazi" placeholder="Oyun altyazısını buraya yaz..."></textarea>
+
+ <button id="seslendir">Türkçe Seslendir</button>
+ <button id="durdur" class="secondary">Seslendirmeyi Durdur</button>
+</section>
+
+<section class="panel">
+ <h2>🔊 Seslendirme Durumu</h2>
+ <p id="durum">Sistem hazır. Altyazı bekleniyor.</p>
+</section>
 
 </main>
 
 <footer>birdublaj © 2026</footer>
 
 <script>
+"use strict";
+
 let aktifKamera = null;
+let turkceSesler = [];
 
-async function kamerayiAc() {
-    try {
-        aktifKamera = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "environment" },
-            audio: false
-        });
+const eleman = id => document.getElementById(id);
 
-        document.getElementById("kamera").srcObject = aktifKamera;
-        document.getElementById("durum").textContent =
-            "Kamera açıldı.";
-    } catch (hata) {
-        document.getElementById("durum").textContent =
-            "Kamera açılamadı. Kamera iznini kontrol et.";
-    }
+function durumYaz(mesaj){
+ eleman("durum").textContent = mesaj;
 }
 
-function kamerayiKapat() {
-    if (aktifKamera) {
-        aktifKamera.getTracks().forEach(iz => iz.stop());
-        aktifKamera = null;
-    }
+// TÜRKÇE SESLERİ BUL
+function sesleriYukle(){
+ if(!("speechSynthesis" in window)){
+  eleman("sesBilgi").textContent =
+   "Bu tarayıcı seslendirmeyi desteklemiyor.";
+  return;
+ }
 
-    document.getElementById("kamera").srcObject = null;
-    document.getElementById("durum").textContent =
-        "Kamera kapatıldı.";
+ const tumSesler = window.speechSynthesis.getVoices();
+
+ turkceSesler = tumSesler.filter(ses =>
+  ses.lang && ses.lang.toLowerCase().startsWith("tr")
+ );
+
+ const jason = eleman("jasonSes");
+ const lucia = eleman("luciaSes");
+
+ jason.innerHTML = "";
+ lucia.innerHTML = "";
+
+ if(turkceSesler.length === 0){
+  jason.add(new Option("Türkçe ses bulunamadı",""));
+  lucia.add(new Option("Türkçe ses bulunamadı",""));
+
+  eleman("sesBilgi").textContent =
+   "Henüz Türkçe ses bulunamadı. Yeniden deneyebilirsin.";
+  return;
+ }
+
+ turkceSesler.forEach((ses,index)=>{
+  jason.add(new Option(ses.name+" ("+ses.lang+")",String(index)));
+  lucia.add(new Option(ses.name+" ("+ses.lang+")",String(index)));
+ });
+
+ if(turkceSesler.length > 1){
+  lucia.selectedIndex = 1;
+ }
+
+ eleman("sesBilgi").textContent =
+  "Bulunan Türkçe ses sayısı: "+turkceSesler.length+
+  ". Jason ve Lucia için ayrı seçim yapabilirsin.";
 }
 
-function seslendir() {
-    const metin = document.getElementById("altyazi").value.trim();
-    const karakter = document.getElementById("karakter").value;
+// KAMERA AÇ
+async function kamerayiAc(){
+ try{
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+   durumYaz("Kamera desteklenmiyor. Siteyi Safari üzerinden HTTPS ile aç.");
+   return;
+  }
 
-    if (!metin) {
-        document.getElementById("durum").textContent =
-            "Lütfen önce altyazı metnini gir.";
-        return;
-    }
+  kamerayiKapat(false);
 
-    window.speechSynthesis.cancel();
+  aktifKamera = await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}},
+   audio:false
+  });
 
-    const konusma = new SpeechSynthesisUtterance(metin);
-    konusma.lang = "tr-TR";
-    konusma.rate = 1;
+  eleman("kamera").srcObject = aktifKamera;
+  durumYaz("Kamera başarıyla açıldı.");
 
-    const sesler = window.speechSynthesis.getVoices();
-    const turkceSes = sesler.find(ses => ses.lang.startsWith("tr"));
-
-    if (turkceSes) {
-        konusma.voice = turkceSes;
-    }
-
-    konusma.onend = () => {
-        document.getElementById("durum").textContent =
-            "Seslendirme tamamlandı.";
-    };
-
-    document.getElementById("durum").textContent =
-        karakter === "erkek"
-        ? "Erkek karakter için seslendirme başlatılıyor."
-        : "Kadın karakter için seslendirme başlatılıyor.";
-
-    window.speechSynthesis.speak(konusma);
+ }catch(hata){
+  console.error(hata);
+  durumYaz("Kamera açılamadı. Safari kamera iznini kontrol et.");
+ }
 }
 
-function durdur() {
-    window.speechSynthesis.cancel();
-    document.getElementById("durum").textContent =
-        "Seslendirme durduruldu.";
+// KAMERA KAPAT
+function kamerayiKapat(mesajGoster=true){
+ if(aktifKamera){
+  aktifKamera.getTracks().forEach(track=>track.stop());
+  aktifKamera=null;
+ }
+
+ eleman("kamera").srcObject=null;
+
+ if(mesajGoster){
+  durumYaz("Kamera kapatıldı.");
+ }
 }
 
-window.speechSynthesis
+// SESLENDİR
+function seslendir(){
+ if(!("speechSynthesis" in window)){
+  durumYaz("Tarayıcında seslendirme desteği bulunamadı.");
+  return;
+ }
+
+ const metin=eleman("altyazi").value.trim();
+ const karakter=eleman("karakter").value;
+
+ if(!metin){
+  durumYaz("Lütfen önce altyazı metnini yaz.");
+  return;
+ }
+
+ const secim=karakter==="erkek"
+  ? eleman("jasonSes").value
+  : eleman("luciaSes").value;
+
+ const ses=turkceSesler[Number(secim)];
+
+ window.speechSynthesis.cancel();
+
+ const konusma=new SpeechSynthesisUtterance(metin);
+
+ konusma.lang="tr-TR";
+ konusma.rate=1;
+ konusma.pitch=1;
+
+ if(ses){
+  konusma.voice=ses;
+ }
+
+ konusma.onstart=()=>{
+  durumYaz((karakter==="erkek"?"Jason":"Lucia")+" seslendiriliyor.");
+ };
+
+ konusma.onend=()=>{
+  durumYaz("Seslendirme tamamlandı.");
+ };
+
+ konusma.onerror=(hata)=>{
+  console.error(hata);
+  durumYaz("Seslendirme başarısız oldu. Tekrar deneyebilirsin.");
+ };
+
+ durumYaz("Seslendirme hazırlanıyor...");
+
+ window.speechSynthesis.speak(konusma);
+}
+
+// SESLENDİRMEYİ DURDUR
+function durdur(){
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+ durumYaz("Seslendirme durduruldu.");
+}
+
+// BUTONLARI BAĞLA
+eleman("kameraAc").addEventListener("click",kamerayiAc);
+eleman("kameraKapat").addEventListener("click",()=>kamerayiKapat());
+eleman("sesleriYenile").addEventListener("click",sesleriYukle);
+eleman("seslendir").addEventListener("click",seslendir);
+eleman("durdur").addEventListener("click",durdur);
+
+// SES LİSTESİ SONRADAN YÜKLENİRSE
+if("speechSynthesis" in window){
+ window.speechSynthesis.onvoiceschanged=sesleriYukle;
+ sesleriYukle();
+}
+
+</script>
+</body>
+</html>
