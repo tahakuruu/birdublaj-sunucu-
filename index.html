@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>birdublaj</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #090812;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid #292039;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    color: #ff3cba;
+    text-shadow: 0 0 18px #ff3cba;
+}
+
+header p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+main {
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.panel {
+    background: #151222;
+    border: 1px solid #343047;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 20px #ff3cba12;
+}
+
+h2 {
+    color: #35e8e0;
+    font-size: 18px;
+    margin-top: 0;
+}
+
+button, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 9px;
+    border: 1px solid #45405c;
+    background: #211c32;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    background: linear-gradient(90deg, #ff35ad, #a832e8);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #153b42;
+    border: 1px solid #35e8e0;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+video {
+    width: 100%;
+    border-radius: 10px;
+    background: #050505;
+    margin-top: 10px;
+}
+
+#durum {
+    color: #35e8e0;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">birdublaj</div>
+    <p>Oyun altyazılarını Türkçe seslendirme deneyimi</p>
+</header>
+
+<main>
+
+    <section class="panel">
+        <h2>📷 Kamera</h2>
+        <p>Telefonunu oyun ekranına doğrult.</p>
+        <video id="kamera" autoplay playsinline muted></video>
+        <button onclick="kamerayiAc()">Kamerayı Aç</button>
+        <button class="secondary" onclick="kamerayiKapat()">Kamerayı Kapat</button>
+    </section>
+
+    <section class="panel">
+        <h2>💬 Altyazı</h2>
+        <label>Karakter</label>
+        <select id="karakter">
+            <option value="erkek">Jason (Erkek sesi)</option>
+            <option value="kadin">Lucia (Kadın sesi)</option>
+        </select>
+
+        <label>Altyazı metni</label>
+        <textarea id="altyazi" placeholder="Oyun altyazısını buraya yaz..."></textarea>
+
+        <button onclick="seslendir()">Türkçe Seslendir</button>
+        <button class="secondary" onclick="durdur()">Seslendirmeyi Durdur</button>
+    </section>
+
+    <section class="panel">
+        <h2>🔊 Seslendirme Durumu</h2>
+        <p id="durum">Sistem hazır. Altyazı bekleniyor.</p>
+    </section>
+
+</main>
+
+<footer>birdublaj © 2026</footer>
+
+<script>
+let aktifKamera = null;
+
+async function kamerayiAc() {
+    try {
+        aktifKamera = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+        });
+
+        document.getElementById("kamera").srcObject = aktifKamera;
+        document.getElementById("durum").textContent =
+            "Kamera açıldı.";
+    } catch (hata) {
+        document.getElementById("durum").textContent =
+            "Kamera açılamadı. Kamera iznini kontrol et.";
+    }
+}
+
+function kamerayiKapat() {
+    if (aktifKamera) {
+        aktifKamera.getTracks().forEach(iz => iz.stop());
+        aktifKamera = null;
+    }
+
+    document.getElementById("kamera").srcObject = null;
+    document.getElementById("durum").textContent =
+        "Kamera kapatıldı.";
+}
+
+function seslendir() {
+    const metin = document.getElementById("altyazi").value.trim();
+    const karakter = document.getElementById("karakter").value;
+
+    if (!metin) {
+        document.getElementById("durum").textContent =
+            "Lütfen önce altyazı metnini gir.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const konusma = new SpeechSynthesisUtterance(metin);
+    konusma.lang = "tr-TR";
+    konusma.rate = 1;
+
+    const sesler = window.speechSynthesis.getVoices();
+    const turkceSes = sesler.find(ses => ses.lang.startsWith("tr"));
+
+    if (turkceSes) {
+        konusma.voice = turkceSes;
+    }
+
+    konusma.onend = () => {
+        document.getElementById("durum").textContent =
+            "Seslendirme tamamlandı.";
+    };
+
+    document.getElementById("durum").textContent =
+        karakter === "erkek"
+        ? "Erkek karakter için seslendirme başlatılıyor."
+        : "Kadın karakter için seslendirme başlatılıyor.";
+
+    window.speechSynthesis.speak(konusma);
+}
+
+function durdur() {
+    window.speechSynthesis.cancel();
+    document.getElementById("durum").textContent =
+        "Seslendirme durduruldu.";
+}
+
+window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+</body>
+</html>
