@@ -9,138 +9,61 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- background:#090812;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;min-height:100vh;background:#090812;
+ color:white;font-family:Arial,sans-serif;
 }
-
 header{
- padding:25px 20px;
- text-align:center;
+ padding:25px 20px;text-align:center;
  border-bottom:1px solid #292039;
 }
-
 .logo{
- font-size:38px;
- font-weight:bold;
- color:#ff3cba;
+ font-size:38px;font-weight:bold;color:#ff3cba;
  text-shadow:0 0 18px #ff3cba;
 }
-
 header p{color:#aaa;font-size:13px}
-
-main{
- width:90%;
- max-width:650px;
- margin:30px auto;
-}
-
+main{width:90%;max-width:650px;margin:30px auto}
 .panel{
- background:#151222;
- border:1px solid #343047;
- border-radius:16px;
- padding:20px;
- margin-bottom:18px;
+ background:#151222;border:1px solid #343047;
+ border-radius:16px;padding:20px;margin-bottom:18px;
  box-shadow:0 0 20px #ff3cba12;
 }
-
-h2{
- color:#35e8e0;
- font-size:18px;
- margin-top:0;
+h2{color:#35e8e0;font-size:18px;margin-top:0}
+label{display:block;margin-top:14px;font-size:14px}
+button,select,textarea{
+ width:100%;padding:14px;margin-top:10px;
+ border-radius:9px;border:1px solid #45405c;
+ background:#211c32;color:white;font-size:15px;
 }
-
-label{
- display:block;
- margin-top:14px;
- font-size:14px;
-}
-
-button,textarea{
- width:100%;
- padding:14px;
- margin-top:10px;
- border-radius:9px;
- border:1px solid #45405c;
- background:#211c32;
- color:white;
- font-size:15px;
-}
-
 button{
  background:linear-gradient(90deg,#ff35ad,#a832e8);
- border:none;
- font-weight:bold;
- cursor:pointer;
+ border:none;font-weight:bold;cursor:pointer;
 }
-
-button.secondary{
- background:#153b42;
- border:1px solid #35e8e0;
-}
-
+button.secondary{background:#153b42;border:1px solid #35e8e0}
 button:active{opacity:.7}
-
-textarea{
- min-height:110px;
- resize:vertical;
-}
-
+textarea{min-height:110px;resize:vertical}
 video{
- width:100%;
- border-radius:10px;
- background:#050505;
- margin-top:10px;
+ width:100%;border-radius:10px;
+ background:#050505;margin-top:10px;
 }
-
 #durum{
- color:#35e8e0;
- text-align:center;
- font-size:14px;
- line-height:1.5;
+ color:#35e8e0;text-align:center;
+ font-size:14px;line-height:1.5;
 }
-
 small{
- display:block;
- color:#aaa;
- margin-top:8px;
- line-height:1.6;
+ display:block;color:#aaa;margin-top:8px;line-height:1.6;
 }
-
 .ses-kart{
- background:#211c32;
- border:1px solid #343047;
- border-radius:10px;
- padding:12px;
- margin-top:14px;
+ background:#211c32;border:1px solid #343047;
+ border-radius:10px;padding:12px;margin-top:14px;
 }
-
-.ses-adi{
- font-size:18px;
- font-weight:bold;
- color:#35e8e0;
- margin-top:10px;
-}
-
-.ses-kart button{
- padding:11px;
-}
-
-footer{
- text-align:center;
- color:#777;
- padding:25px;
- font-size:12px;
-}
+.ses-kart button{padding:11px}
+.ses-isim{font-size:18px;font-weight:bold;margin-top:5px}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="logo">birdublaj</div>
  <p>Oyun altyazılarını Türkçe seslendirme deneyimi</p>
@@ -151,12 +74,9 @@ footer{
 <section class="panel">
  <h2>📷 Kamera</h2>
  <p>Telefonunu oyun ekranına doğrult.</p>
-
  <video id="kamera" autoplay playsinline muted></video>
-
  <button id="kameraAc">Kamerayı Aç</button>
  <button id="kameraKapat" class="secondary">Kamerayı Kapat</button>
-
  <small>Kamera görüntüyü gösterir. Otomatik altyazı okuma henüz eklenmemiştir.</small>
 </section>
 
@@ -164,20 +84,19 @@ footer{
  <h2>🎭 Karakter Sesleri</h2>
 
  <div class="ses-kart">
-  <label>Jason</label>
-  <div class="ses-adi">Siri 1 – Erkek sesi</div>
+  <div class="ses-isim">Jason</div>
+  <small>Siri 1 – Erkek sesi</small>
   <button id="jasonDene" class="secondary">Jason Sesini Dene</button>
  </div>
 
  <div class="ses-kart">
-  <label>Lucia</label>
-  <div class="ses-adi">Siri 2 – Kadın sesi</div>
+  <div class="ses-isim">Lucia</div>
+  <small>Siri 2 – Kadın sesi</small>
   <button id="luciaDene" class="secondary">Lucia Sesini Dene</button>
  </div>
 
  <button id="sesleriYenile">Sesleri Kontrol Et</button>
-
- <small id="sesBilgi">Siri 1 ve Siri 2 sesleri kontrol ediliyor.</small>
+ <small id="sesBilgi">Cihazın sesleri kontrol ediliyor...</small>
 </section>
 
 <section class="panel">
@@ -214,48 +133,69 @@ let aktifKamera = null;
 let sesListesi = [];
 let jasonSesi = null;
 let luciaSesi = null;
+let sesKontrolZamani = null;
 
 function durumYaz(mesaj){
  eleman("durum").textContent = mesaj;
 }
 
-// SİRİ SESLERİNİ BUL
-function sesleriYukle(){
+// Siri seslerini yalnızca gerçek isim eşleşmesiyle bul.
+function sesBul(aranan){
+ return sesListesi.find(ses => {
+  const ad = ses.name.toLocaleLowerCase("tr-TR");
+  const dil = (ses.lang || "").toLowerCase();
 
+  const siriBir = /siri\s*1|siri voice 1/.test(ad);
+  const siriIki = /siri\s*2|siri voice 2/.test(ad);
+
+  return dil.startsWith("tr") &&
+   (aranan === 1 ? siriBir : siriIki);
+ }) || null;
+}
+
+// Türkçe yedek ses
+function yedekSesBul(){
+ return sesListesi.find(ses =>
+  (ses.lang || "").toLowerCase().startsWith("tr")
+ ) || null;
+}
+
+function sesleriYukle(){
  if(!("speechSynthesis" in window)){
   eleman("sesBilgi").textContent =
-   "Tarayıcı seslendirmeyi desteklemiyor.";
+   "Bu tarayıcı seslendirmeyi desteklemiyor.";
   return;
  }
 
- sesListesi = window.speechSynthesis.getVoices();
+ try{
+  sesListesi = speechSynthesis.getVoices();
 
- // Jason = Siri 1
- jasonSesi = sesListesi.find(ses =>
-  ses.name.toLowerCase().includes("siri 1")
- );
+  jasonSesi = sesBul(1);
+  luciaSesi = sesBul(2);
 
- // Lucia = Siri 2
- luciaSesi = sesListesi.find(ses =>
-  ses.name.toLowerCase().includes("siri 2")
- );
+  if(sesListesi.length === 0){
+   eleman("sesBilgi").textContent =
+    "Tarayıcı henüz ses listesi sunmadı. Tekrar kontrol edebilirsin.";
+   return;
+  }
 
- let bilgi = "";
+  const jasonDurum = jasonSesi ?
+   "Siri 1 bulundu." : "Siri 1 Safari'de bulunamadı.";
 
- bilgi += jasonSesi
-  ? "Jason: Siri 1 bulundu. "
-  : "Jason: Siri 1 bulunamadı. ";
+  const luciaDurum = luciaSesi ?
+   "Siri 2 bulundu." : "Siri 2 Safari'de bulunamadı.";
 
- bilgi += luciaSesi
-  ? "Lucia: Siri 2 bulundu."
-  : "Lucia: Siri 2 bulunamadı.";
+  eleman("sesBilgi").textContent =
+   jasonDurum + " " + luciaDurum +
+   " Toplam erişilebilir ses: " + sesListesi.length + ".";
 
- eleman("sesBilgi").textContent = bilgi;
+ }catch(hata){
+  console.error(hata);
+  eleman("sesBilgi").textContent = "Ses listesi okunamadı.";
+ }
 }
 
-// KONUŞMA FONKSİYONU
-function konustur(metin,ses,karakterAdi){
-
+function konustur(metin,karakter){
  if(!("speechSynthesis" in window)){
   durumYaz("Tarayıcı seslendirmeyi desteklemiyor.");
   return;
@@ -266,85 +206,78 @@ function konustur(metin,ses,karakterAdi){
   return;
  }
 
- if(!ses){
-  durumYaz(karakterAdi + " için Siri sesi Safari'de bulunamadı.");
-  return;
- }
+ sesleriYukle();
 
- window.speechSynthesis.cancel();
+ const secilenSes = karakter === "erkek" ? jasonSesi : luciaSesi;
+ const karakterAdi = karakter === "erkek" ? "Jason" : "Lucia";
+
+ speechSynthesis.cancel();
 
  const konusma = new SpeechSynthesisUtterance(metin);
 
- konusma.voice = ses;
- konusma.lang = ses.lang || "tr-TR";
+ if(secilenSes){
+  konusma.voice = secilenSes;
+  konusma.lang = secilenSes.lang;
+ }else{
+  const yedek = yedekSesBul();
+
+  konusma.lang = "tr-TR";
+
+  if(yedek){
+   konusma.voice = yedek;
+  }
+ }
+
  konusma.rate = 1;
  konusma.pitch = 1;
 
- konusma.onstart = ()=>{
+ konusma.onstart = () => {
   durumYaz(karakterAdi + " konuşuyor...");
  };
 
- konusma.onend = ()=>{
+ konusma.onend = () => {
   durumYaz("Seslendirme tamamlandı.");
  };
 
- konusma.onerror = (hata)=>{
+ konusma.onerror = hata => {
   console.error(hata);
   durumYaz("Seslendirme hatası: " + hata.error);
  };
 
- durumYaz("Ses hazırlanıyor...");
+ if(!secilenSes){
+  durumYaz(karakterAdi +
+   ": İstenen Siri sesi bulunamadı. Türkçe yedek ses deneniyor.");
+ }else{
+  durumYaz(karakterAdi + " için istenen ses kullanılıyor.");
+ }
 
- window.speechSynthesis.resume();
- window.speechSynthesis.speak(konusma);
+ speechSynthesis.resume();
+ speechSynthesis.speak(konusma);
 }
 
-// JASON SES TESTİ
 function jasonTest(){
- konustur(
-  "Merhaba. Ben Jason. Bu benim Türkçe ses testim.",
-  jasonSesi,
-  "Jason"
- );
+ konustur("Merhaba. Ben Jason. Bu benim Türkçe ses testim.","erkek");
 }
 
-// LUCIA SES TESTİ
 function luciaTest(){
- konustur(
-  "Merhaba. Ben Lucia. Bu benim Türkçe ses testim.",
-  luciaSesi,
-  "Lucia"
- );
+ konustur("Merhaba. Ben Lucia. Bu benim Türkçe ses testim.","kadin");
 }
 
-// ALTYAZI SESLENDİR
-function seslendir(){
-
+function altyaziSeslendir(){
  const karakter = eleman("karakter").value;
  const metin = eleman("altyazi").value;
-
- if(karakter === "erkek"){
-  konustur(metin,jasonSesi,"Jason");
- }else{
-  konustur(metin,luciaSesi,"Lucia");
- }
+ konustur(metin,karakter);
 }
 
-// SESİ DURDUR
 function durdur(){
-
  if("speechSynthesis" in window){
-  window.speechSynthesis.cancel();
+  speechSynthesis.cancel();
  }
-
  durumYaz("Seslendirme durduruldu.");
 }
 
-// KAMERA AÇ
 async function kamerayiAc(){
-
  try{
-
   if(!navigator.mediaDevices ||
      !navigator.mediaDevices.getUserMedia){
    durumYaz("Kamera desteklenmiyor. HTTPS bağlantısını kontrol et.");
@@ -362,15 +295,12 @@ async function kamerayiAc(){
   durumYaz("Kamera açıldı.");
 
  }catch(hata){
-
   console.error(hata);
   durumYaz("Kamera açılamadı. Kamera izinlerini kontrol et.");
  }
 }
 
-// KAMERA KAPAT
 function kamerayiKapat(mesaj=true){
-
  if(aktifKamera){
   aktifKamera.getTracks().forEach(track=>track.stop());
   aktifKamera=null;
@@ -383,20 +313,20 @@ function kamerayiKapat(mesaj=true){
  }
 }
 
-// BUTON BAĞLANTILARI
+// Butonlar
 eleman("kameraAc").addEventListener("click",kamerayiAc);
 eleman("kameraKapat").addEventListener("click",()=>kamerayiKapat());
 eleman("sesleriYenile").addEventListener("click",sesleriYukle);
 eleman("jasonDene").addEventListener("click",jasonTest);
 eleman("luciaDene").addEventListener("click",luciaTest);
-eleman("seslendir").addEventListener("click",seslendir);
+eleman("seslendir").addEventListener("click",altyaziSeslendir);
 eleman("durdur").addEventListener("click",durdur);
 
-// SESLERİ YÜKLE
+// Sesler sonradan yüklenebilir.
 if("speechSynthesis" in window){
-
- window.speechSynthesis.onvoiceschanged = sesleriYukle;
+ speechSynthesis.onvoiceschanged = sesleriYukle;
  sesleriYukle();
+ sesKontrolZamani = setTimeout(sesleriYukle,1000);
 }
 </script>
 
