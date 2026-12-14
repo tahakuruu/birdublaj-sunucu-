@@ -4,270 +4,399 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
 <title>birdublaj</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-    margin: 0;
-    padding: 20px;
-    min-height: 100vh;
-    background: #090812;
-    color: white;
-    font-family: Arial, sans-serif;
+body{
+ margin:0;
+ min-height:100vh;
+ background:#090812;
+ color:white;
+ font-family:Arial,sans-serif;
 }
 
-header {
-    text-align: center;
-    margin: 15px 0 25px;
+header{
+ padding:25px 20px;
+ text-align:center;
+ border-bottom:1px solid #292039;
 }
 
-h1 {
-    color: #ff4fa3;
-    font-size: 34px;
-    margin-bottom: 8px;
+.logo{
+ font-size:38px;
+ font-weight:bold;
+ color:#ff3cba;
+ text-shadow:0 0 18px #ff3cba;
 }
 
-header p { color: #aaa; }
+header p{color:#aaa;font-size:13px}
 
-.panel {
-    background: #171526;
-    border: 1px solid #34304b;
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 18px;
+main{
+ width:90%;
+ max-width:650px;
+ margin:30px auto;
 }
 
-h2 { color: #62eaff; }
-
-label {
-    display: block;
-    margin: 14px 0 8px;
-    color: #ddd;
+.panel{
+ background:#151222;
+ border:1px solid #343047;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:0 0 20px #ff3cba12;
 }
 
-select, textarea, input {
-    width: 100%;
-    padding: 13px;
-    border-radius: 10px;
-    border: 1px solid #48435f;
-    background: #0e0c19;
-    color: white;
-    font-size: 16px;
+h2{
+ color:#35e8e0;
+ font-size:18px;
+ margin-top:0;
 }
 
-textarea {
-    min-height: 120px;
-    resize: vertical;
+label{
+ display:block;
+ margin-top:14px;
+ font-size:14px;
 }
 
-button {
-    border: 0;
-    border-radius: 10px;
-    padding: 13px 16px;
-    margin-top: 12px;
-    width: 100%;
-    font-size: 16px;
-    font-weight: bold;
-    color: #090812;
-    background: #62eaff;
+button,textarea{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border-radius:9px;
+ border:1px solid #45405c;
+ background:#211c32;
+ color:white;
+ font-size:15px;
 }
 
-.pink { background: #ff4fa3; }
-.dark { background: #37334d; color: white; }
-
-button:active { opacity: .7; }
-
-.status {
-    color: #62eaff;
-    font-size: 14px;
-    margin-top: 12px;
-    overflow-wrap: anywhere;
+button{
+ background:linear-gradient(90deg,#ff35ad,#a832e8);
+ border:none;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-video {
-    width: 100%;
-    border-radius: 12px;
-    background: black;
-    margin-top: 12px;
+button.secondary{
+ background:#153b42;
+ border:1px solid #35e8e0;
 }
 
-small { color: #aaa; }
+button:active{opacity:.7}
+
+textarea{
+ min-height:110px;
+ resize:vertical;
+}
+
+video{
+ width:100%;
+ border-radius:10px;
+ background:#050505;
+ margin-top:10px;
+}
+
+#durum{
+ color:#35e8e0;
+ text-align:center;
+ font-size:14px;
+ line-height:1.5;
+}
+
+small{
+ display:block;
+ color:#aaa;
+ margin-top:8px;
+ line-height:1.6;
+}
+
+.ses-kart{
+ background:#211c32;
+ border:1px solid #343047;
+ border-radius:10px;
+ padding:12px;
+ margin-top:14px;
+}
+
+.ses-adi{
+ font-size:18px;
+ font-weight:bold;
+ color:#35e8e0;
+ margin-top:10px;
+}
+
+.ses-kart button{
+ padding:11px;
+}
+
+footer{
+ text-align:center;
+ color:#777;
+ padding:25px;
+ font-size:12px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>birdublaj</h1>
-    <p>Oyun seslerini Türkçe dinle</p>
+ <div class="logo">birdublaj</div>
+ <p>Oyun altyazılarını Türkçe seslendirme deneyimi</p>
 </header>
 
+<main>
+
 <section class="panel">
-    <h2>🎙️ Karakter Sesleri</h2>
+ <h2>📷 Kamera</h2>
+ <p>Telefonunu oyun ekranına doğrult.</p>
 
-    <label>Jason – Erkek sesi</label>
-    <select id="jasonVoice"></select>
-    <button onclick="testVoice('jasonVoice','Merhaba, ben Jason.')">
-        Jason Sesini Dene
-    </button>
+ <video id="kamera" autoplay playsinline muted></video>
 
-    <label>Lucia – Kadın sesi</label>
-    <select id="luciaVoice"></select>
-    <button class="pink" onclick="testVoice('luciaVoice','Merhaba, ben Lucia.')">
-        Lucia Sesini Dene
-    </button>
+ <button id="kameraAc">Kamerayı Aç</button>
+ <button id="kameraKapat" class="secondary">Kamerayı Kapat</button>
 
-    <p class="status" id="voiceStatus">Sesler yükleniyor...</p>
-    <small>Not: Siri sesleri listede görünmeyebilir.</small>
+ <small>Kamera görüntüyü gösterir. Otomatik altyazı okuma henüz eklenmemiştir.</small>
 </section>
 
 <section class="panel">
-    <h2>📷 Kamera</h2>
-    <button onclick="openCamera()">Kamerayı Aç</button>
-    <button class="dark" onclick="closeCamera()">Kamerayı Kapat</button>
-    <video id="camera" autoplay playsinline muted></video>
-    <p class="status" id="cameraStatus">Kamera kapalı.</p>
+ <h2>🎭 Karakter Sesleri</h2>
+
+ <div class="ses-kart">
+  <label>Jason</label>
+  <div class="ses-adi">Siri 1 – Erkek sesi</div>
+  <button id="jasonDene" class="secondary">Jason Sesini Dene</button>
+ </div>
+
+ <div class="ses-kart">
+  <label>Lucia</label>
+  <div class="ses-adi">Siri 2 – Kadın sesi</div>
+  <button id="luciaDene" class="secondary">Lucia Sesini Dene</button>
+ </div>
+
+ <button id="sesleriYenile">Sesleri Kontrol Et</button>
+
+ <small id="sesBilgi">Siri 1 ve Siri 2 sesleri kontrol ediliyor.</small>
 </section>
 
 <section class="panel">
-    <h2>💬 Türkçe Seslendirme</h2>
+ <h2>💬 Altyazı</h2>
 
-    <label>Karakter</label>
-    <select id="character">
-        <option value="jasonVoice">Jason</option>
-        <option value="luciaVoice">Lucia</option>
-    </select>
+ <label>Karakter</label>
+ <select id="karakter">
+  <option value="erkek">Jason</option>
+  <option value="kadin">Lucia</option>
+ </select>
 
-    <label>Altyazı metni</label>
-    <textarea id="subtitle" placeholder="Oyunda duyduğun altyazıyı buraya yaz..."></textarea>
+ <label>Altyazı metni</label>
+ <textarea id="altyazi" placeholder="Oyun altyazısını buraya yaz..."></textarea>
 
-    <button onclick="speakText()">🔊 Türkçe Seslendir</button>
-    <button class="dark" onclick="stopSpeech()">Sesi Durdur</button>
+ <button id="seslendir">Türkçe Seslendir</button>
+ <button id="durdur" class="secondary">Seslendirmeyi Durdur</button>
 </section>
+
+<section class="panel">
+ <h2>🔊 Seslendirme Durumu</h2>
+ <p id="durum">Sistem hazır.</p>
+</section>
+
+</main>
+
+<footer>birdublaj © 2026</footer>
 
 <script>
-let voices = [];
-let cameraStream = null;
+"use strict";
 
-function loadVoices() {
-    voices = window.speechSynthesis.getVoices();
+const eleman = id => document.getElementById(id);
 
-    const turkishVoices = voices.filter(v =>
-        v.lang.toLowerCase().startsWith("tr")
-    );
+let aktifKamera = null;
+let sesListesi = [];
+let jasonSesi = null;
+let luciaSesi = null;
 
-    ["jasonVoice", "luciaVoice"].forEach(id => {
-        const select = document.getElementById(id);
-        const oldValue = select.value;
-
-        select.innerHTML = "";
-
-        if (turkishVoices.length === 0) {
-            const option = document.createElement("option");
-            option.value = "";
-            option.textContent = "Türkçe ses bulunamadı";
-            select.appendChild(option);
-            return;
-        }
-
-        turkishVoices.forEach((voice, index) => {
-            const option = document.createElement("option");
-            option.value = String(voices.indexOf(voice));
-            option.textContent = voice.name + " (" + voice.lang + ")";
-            select.appendChild(option);
-        });
-
-        if (oldValue && [...select.options].some(o => o.value === oldValue)) {
-            select.value = oldValue;
-        }
-    });
-
-    document.getElementById("voiceStatus").textContent =
-        turkishVoices.length
-        ? turkishVoices.length + " Türkçe ses bulundu. Siri sesi garanti değildir."
-        : "Safari Türkçe ses sunmadı. iPhone ses ayarlarını kontrol et.";
+function durumYaz(mesaj){
+ eleman("durum").textContent = mesaj;
 }
 
-function testVoice(id, message) {
-    speak(message, id);
+// SİRİ SESLERİNİ BUL
+function sesleriYukle(){
+
+ if(!("speechSynthesis" in window)){
+  eleman("sesBilgi").textContent =
+   "Tarayıcı seslendirmeyi desteklemiyor.";
+  return;
+ }
+
+ sesListesi = window.speechSynthesis.getVoices();
+
+ // Jason = Siri 1
+ jasonSesi = sesListesi.find(ses =>
+  ses.name.toLowerCase().includes("siri 1")
+ );
+
+ // Lucia = Siri 2
+ luciaSesi = sesListesi.find(ses =>
+  ses.name.toLowerCase().includes("siri 2")
+ );
+
+ let bilgi = "";
+
+ bilgi += jasonSesi
+  ? "Jason: Siri 1 bulundu. "
+  : "Jason: Siri 1 bulunamadı. ";
+
+ bilgi += luciaSesi
+  ? "Lucia: Siri 2 bulundu."
+  : "Lucia: Siri 2 bulunamadı.";
+
+ eleman("sesBilgi").textContent = bilgi;
 }
 
-function speak(text, selectId) {
-    if (!text.trim()) {
-        alert("Önce bir metin yaz.");
-        return;
-    }
+// KONUŞMA FONKSİYONU
+function konustur(metin,ses,karakterAdi){
 
-    if (!("speechSynthesis" in window)) {
-        alert("Bu tarayıcı seslendirmeyi desteklemiyor.");
-        return;
-    }
+ if(!("speechSynthesis" in window)){
+  durumYaz("Tarayıcı seslendirmeyi desteklemiyor.");
+  return;
+ }
 
-    const index = Number(document.getElementById(selectId).value);
-    const voice = voices[index];
+ if(!metin.trim()){
+  durumYaz("Önce bir metin yazmalısın.");
+  return;
+ }
 
-    speechSynthesis.cancel();
+ if(!ses){
+  durumYaz(karakterAdi + " için Siri sesi Safari'de bulunamadı.");
+  return;
+ }
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "tr-TR";
-    utterance.rate = 1;
-    utterance.pitch = 1;
+ window.speechSynthesis.cancel();
 
-    if (voice) utterance.voice = voice;
+ const konusma = new SpeechSynthesisUtterance(metin);
 
-    utterance.onerror = event => {
-        document.getElementById("voiceStatus").textContent =
-            "Ses hatası: " + event.error;
-    };
+ konusma.voice = ses;
+ konusma.lang = ses.lang || "tr-TR";
+ konusma.rate = 1;
+ konusma.pitch = 1;
 
-    speechSynthesis.speak(utterance);
+ konusma.onstart = ()=>{
+  durumYaz(karakterAdi + " konuşuyor...");
+ };
+
+ konusma.onend = ()=>{
+  durumYaz("Seslendirme tamamlandı.");
+ };
+
+ konusma.onerror = (hata)=>{
+  console.error(hata);
+  durumYaz("Seslendirme hatası: " + hata.error);
+ };
+
+ durumYaz("Ses hazırlanıyor...");
+
+ window.speechSynthesis.resume();
+ window.speechSynthesis.speak(konusma);
 }
 
-function speakText() {
-    const text = document.getElementById("subtitle").value;
-    const character = document.getElementById("character").value;
-    speak(text, character);
+// JASON SES TESTİ
+function jasonTest(){
+ konustur(
+  "Merhaba. Ben Jason. Bu benim Türkçe ses testim.",
+  jasonSesi,
+  "Jason"
+ );
 }
 
-function stopSpeech() {
-    speechSynthesis.cancel();
+// LUCIA SES TESTİ
+function luciaTest(){
+ konustur(
+  "Merhaba. Ben Lucia. Bu benim Türkçe ses testim.",
+  luciaSesi,
+  "Lucia"
+ );
 }
 
-async function openCamera() {
-    try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "environment" },
-            audio: false
-        });
+// ALTYAZI SESLENDİR
+function seslendir(){
 
-        document.getElementById("camera").srcObject = cameraStream;
-        document.getElementById("cameraStatus").textContent =
-            "Kamera açık.";
-    } catch (error) {
-        document.getElementById("cameraStatus").textContent =
-            "Kamera açılamadı: " + error.message;
-    }
+ const karakter = eleman("karakter").value;
+ const metin = eleman("altyazi").value;
+
+ if(karakter === "erkek"){
+  konustur(metin,jasonSesi,"Jason");
+ }else{
+  konustur(metin,luciaSesi,"Lucia");
+ }
 }
 
-function closeCamera() {
-    if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-    }
+// SESİ DURDUR
+function durdur(){
 
-    document.getElementById("camera").srcObject = null;
-    document.getElementById("cameraStatus").textContent =
-        "Kamera kapalı.";
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+
+ durumYaz("Seslendirme durduruldu.");
 }
 
-if ("speechSynthesis" in window) {
-    loadVoices();
-    speechSynthesis.onvoiceschanged = loadVoices;
-} else {
-    document.getElementById("voiceStatus").textContent =
-        "Bu tarayıcı seslendirmeyi desteklemiyor.";
+// KAMERA AÇ
+async function kamerayiAc(){
+
+ try{
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+   durumYaz("Kamera desteklenmiyor. HTTPS bağlantısını kontrol et.");
+   return;
+  }
+
+  kamerayiKapat(false);
+
+  aktifKamera = await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}},
+   audio:false
+  });
+
+  eleman("kamera").srcObject = aktifKamera;
+  durumYaz("Kamera açıldı.");
+
+ }catch(hata){
+
+  console.error(hata);
+  durumYaz("Kamera açılamadı. Kamera izinlerini kontrol et.");
+ }
+}
+
+// KAMERA KAPAT
+function kamerayiKapat(mesaj=true){
+
+ if(aktifKamera){
+  aktifKamera.getTracks().forEach(track=>track.stop());
+  aktifKamera=null;
+ }
+
+ eleman("kamera").srcObject=null;
+
+ if(mesaj){
+  durumYaz("Kamera kapatıldı.");
+ }
+}
+
+// BUTON BAĞLANTILARI
+eleman("kameraAc").addEventListener("click",kamerayiAc);
+eleman("kameraKapat").addEventListener("click",()=>kamerayiKapat());
+eleman("sesleriYenile").addEventListener("click",sesleriYukle);
+eleman("jasonDene").addEventListener("click",jasonTest);
+eleman("luciaDene").addEventListener("click",luciaTest);
+eleman("seslendir").addEventListener("click",seslendir);
+eleman("durdur").addEventListener("click",durdur);
+
+// SESLERİ YÜKLE
+if("speechSynthesis" in window){
+
+ window.speechSynthesis.onvoiceschanged = sesleriYukle;
+ sesleriYukle();
 }
 </script>
 
